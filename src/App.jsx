@@ -248,13 +248,13 @@ function App() {
             </div>
           </header>
 
-          <section className="relative mt-1 overflow-hidden rounded-2xl border border-white/[0.06] bg-[#17191d]">
+          <section className="relative mt-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#17191d] shadow-[0_24px_80px_rgba(0,0,0,.22)]">
             <img
               src={`${import.meta.env.BASE_URL}images/hero.svg`}
               alt=""
               className="absolute inset-0 h-full w-full object-cover opacity-55"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#17191d] via-[#17191d]/75 to-transparent" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_45%,rgba(255,85,51,.18),transparent_45%),linear-gradient(90deg,#17191d_0%,rgba(23,25,29,.88)_48%,rgba(23,25,29,.08)_100%)]" />
             <div className="relative max-w-xl px-7 py-10 sm:px-10 sm:py-12 md:py-14">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-300 backdrop-blur">
                 <Star size={12} fill="#ff5533" className="text-[#ff5533]" />
@@ -268,18 +268,19 @@ function App() {
               </p>
               <button
                 type="button"
-                className="mt-7 h-11 rounded-lg bg-[#ff5533] px-5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(255,85,51,.18)] transition hover:bg-[#ff694b]"
+                onClick={() => document.getElementById('game-catalog')?.scrollIntoView({ behavior: 'smooth' })}
+                className="mt-7 h-11 rounded-lg bg-[#ff5533] px-5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(255,85,51,.22)] transition hover:-translate-y-0.5 hover:bg-[#ff694b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff8b72]"
               >
                 Explore now
               </button>
             </div>
           </section>
 
-          <section className="mt-9">
+          <section id="game-catalog" className="mt-9 scroll-mt-6">
             <div className="mb-5 flex items-end justify-between">
               <div>
                 <h2 className="text-xl font-semibold tracking-tight">Popular games</h2>
-                <p className="mt-1 text-sm text-zinc-500">Top picks for you</p>
+                <p className="mt-1 text-sm text-zinc-500">Top picks for you · {filteredGames.length} {filteredGames.length === 1 ? 'game' : 'games'}</p>
               </div>
               <button
                 type="button"
@@ -311,7 +312,7 @@ function App() {
                 {filteredGames.map((game) => (
                   <article
                     key={game.id}
-                    className="group overflow-hidden rounded-xl border border-white/[0.07] bg-[#111216] transition duration-300 hover:-translate-y-1 hover:border-white/[0.13]"
+                    className="group overflow-hidden rounded-xl border border-white/[0.07] bg-[#111216] shadow-[0_8px_28px_rgba(0,0,0,.12)] transition duration-300 hover:-translate-y-1 hover:border-[#ff5533]/35 hover:shadow-[0_18px_44px_rgba(0,0,0,.28)]"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <img
@@ -361,6 +362,13 @@ function App() {
               </div>
             )}
           </section>
+
+          <footer className="mt-14 border-t border-white/[0.07] pb-3 pt-6">
+            <div className="flex flex-col gap-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+              <p>© {new Date().getFullYear()} Game Vault. Made with care by <a className="text-zinc-300 transition hover:text-[#ff8065]" href="https://github.com/okazlan78-byte" target="_blank" rel="noreferrer">okazlan78-byte</a>.</p>
+              <p className="max-w-xl leading-5 sm:text-right">GameVault is an independent fan project. Game titles and trademarks belong to their respective publishers.</p>
+            </div>
+          </footer>
         </section>
       </div>
     </main>
