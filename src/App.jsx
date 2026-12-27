@@ -25,7 +25,7 @@ const games = [
     genre: 'Action RPG',
     rating: '4.9',
     price: '$59.99',
-    image: '/images/elden-ring.svg',
+    image: `${import.meta.env.BASE_URL}images/elden-ring.svg`,
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ const games = [
     genre: 'Open World',
     rating: '4.7',
     price: '$39.99',
-    image: '/images/cyberpunk.svg',
+    image: `${import.meta.env.BASE_URL}images/cyberpunk.svg`,
   },
   {
     id: 3,
@@ -41,7 +41,7 @@ const games = [
     genre: 'Adventure',
     rating: '4.8',
     price: '$49.99',
-    image: '/images/ghost.svg',
+    image: `${import.meta.env.BASE_URL}images/ghost.svg`,
   },
   {
     id: 4,
@@ -49,7 +49,7 @@ const games = [
     genre: 'Sci-Fi RPG',
     rating: '4.5',
     price: '$69.99',
-    image: '/images/starfield.svg',
+    image: `${import.meta.env.BASE_URL}images/starfield.svg`,
   },
   {
     id: 5,
@@ -57,7 +57,7 @@ const games = [
     genre: 'Roguelike',
     rating: '4.9',
     price: '$29.99',
-    image: '/images/hades.svg',
+    image: `${import.meta.env.BASE_URL}images/hades.svg`,
   },
   {
     id: 6,
@@ -65,7 +65,7 @@ const games = [
     genre: 'Action',
     rating: '4.6',
     price: '$59.99',
-    image: '/images/black-myth.svg',
+    image: `${import.meta.env.BASE_URL}images/black-myth.svg`,
   },
 ]
 
@@ -250,7 +250,7 @@ function App() {
 
           <section className="relative mt-1 overflow-hidden rounded-2xl border border-white/[0.06] bg-[#17191d]">
             <img
-              src="/images/hero.svg"
+              src={`${import.meta.env.BASE_URL}images/hero.svg`}
               alt=""
               className="absolute inset-0 h-full w-full object-cover opacity-55"
             />

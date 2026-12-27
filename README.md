@@ -1,16 +1,33 @@
-# React + Vite
+# Game Vault
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive game discovery dashboard built with React, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse a curated game catalog and filter by genre.
+- Search game titles and genres.
+- Save and remove favorites.
+- Responsive layout with a mobile navigation menu.
+- Artwork is included locally, so the catalog does not depend on external image hosts.
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+## Build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```sh
+npm run build
+npm run lint
+```
+
+## GitHub Pages
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys the site when changes are pushed to `main`.
+
+After GitHub Pages is enabled with **GitHub Actions** as its build and deployment source, the site is available at:
+
+https://okazlan78-byte.github.io/gamevault/
